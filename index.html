@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exchange — Currency Converter</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./currency-converter.css" />
+  </head>
+  <body>
+    <div class="bg-fx" aria-hidden="true">
+      <div class="bg-fx__glow bg-fx__glow--a"></div>
+      <div class="bg-fx__glow bg-fx__glow--b"></div>
+      <div class="bg-fx__glow bg-fx__glow--c"></div>
+      <div class="bg-fx__ticker">
+        <span style="--i:0">$</span>
+        <span style="--i:1">€</span>
+        <span style="--i:2">¥</span>
+        <span style="--i:3">£</span>
+        <span style="--i:4">₹</span>
+        <span style="--i:5">₩</span>
+        <span style="--i:6">₽</span>
+        <span style="--i:7">฿</span>
+        <span style="--i:8">₺</span>
+        <span style="--i:9">₫</span>
+        <span style="--i:10">₦</span>
+        <span style="--i:11">₴</span>
+      </div>
+    </div>
+
+    <main class="board" aria-live="polite">
+      <header class="board__header">
+        <span class="board__eyebrow">Live rates</span>
+        <h1 class="board__title">Exchange</h1>
+      </header>
+
+      <form class="board__form">
+        <label class="field">
+          <span class="field__label">Amount</span>
+          <input
+            class="field__input"
+            type="number"
+            min="0"
+            step="any"
+            inputmode="decimal"
+            value="100"
+            aria-label="Amount to convert"
+          />
+        </label>
+
+        <div class="pair">
+          <div class="currency-picker from">
+            <span class="field__label">From</span>
+            <div class="select-container">
+              <img src="https://flagsapi.com/US/flat/64.png" alt="" />
+              <select name="from" aria-label="Convert from currency"></select>
+            </div>
+          </div>
+
+          <button class="swap-btn" type="button" aria-label="Swap currencies">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 4v13M7 17l-3-3M7 17l3-3" />
+              <path d="M17 20V7M17 7l3 3M17 7l-3 3" />
+            </svg>
+          </button>
+
+          <div class="currency-picker to">
+            <span class="field__label">To</span>
+            <div class="select-container">
+              <img src="https://flagsapi.com/IN/flat/64.png" alt="" />
+              <select name="to" aria-label="Convert to currency"></select>
+            </div>
+          </div>
+        </div>
+
+        <button class="exc-btn" type="submit">Refresh live rate</button>
+      </form>
+
+      <section class="readout">
+        <p class="result-equation">USD → INR</p>
+        <p class="result-amount">—</p>
+        <p class="rate-line">Fetching live rate…</p>
+      </section>
+
+      <p class="status">Fetching live rate…</p>
+    </main>
+
+    <script src="./country-and-currency.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
